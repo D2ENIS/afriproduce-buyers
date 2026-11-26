@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buyer Inquiry · AfriProduce Buyers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body data-page="inquiry">
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark">AP</span>
+        <span>AfriProduce Buyers</span>
+      </a>
+      <div class="nav-links">
+        <a href="/">1. Buyers Board</a>
+        <a href="/catalog">2. Produce Catalog</a>
+        <a href="/inquiry" class="active">3. Buyer Inquiry</a>
+        <a class="nav-pill" href="/api/buyer-leads/export.csv">Export Leads CSV</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <span class="eyebrow">Page 3 of 3 · Lead Capture</span>
+      <h1>Buyer Quote &amp; Sample Inquiry</h1>
+      <p>Submit buyer requests for African coffee beans or organic fresh produce—saved locally to <code>buyer_leads.json</code>.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="/">View Buyers Board</a>
+        <a class="btn-secondary" href="/catalog">Browse Produce Catalog</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Buyer Intake</span>
+          <h2>Submit a Buying or Sample Request</h2>
+          <p>Saved local leads so far: <strong id="inquiryLeadsCount">0</strong> · <a href="/api/buyer-leads/export.csv">Download CSV</a></p>
+        </div>
+      </div>
+
+      <form id="buyerForm">
+        <div class="form-grid">
+          <input id="buyerName" type="text" placeholder="Your full name *" required />
+          <input id="companyName" type="text" placeholder="Company / Roastery / Buyer group" />
+          <input id="buyerEmail" type="email" placeholder="Business email address *" required />
+          <input id="destinationMarket" type="text" placeholder="Destination market (e.g. EU, UK, UAE, USA)" />
+          <input id="produceWanted" type="text" placeholder="Produce wanted (e.g. Arabica Coffee, Organic Avocados) *" required />
+          <input id="estimatedVolume" type="text" placeholder="Estimated volume (e.g. 500 kg, 2 metric tons)" />
+        </div>
+
+        <div class="chip-row">
+          <span>Quick volume:</span>
+          <button type="button" class="ghost chip-btn" onclick="setVolume('Sample / Trial Order')">Sample / Trial</button>
+          <button type="button" class="ghost chip-btn" onclick="setVolume('500 kg')">500 kg</button>
+          <button type="button" class="ghost chip-btn" onclick="setVolume('1 Metric Ton')">1 Ton</button>
+          <button type="button" class="ghost chip-btn" onclick="setVolume('5+ Metric Tons')">5+ Tons</button>
+        </div>
+
+        <div style="margin-top: 12px;">
+          <textarea id="buyerNotes" rows="3" style="width: 100%;" placeholder="Share roast/grade/organic specs, sample needs, or target delivery window..."></textarea>
+        </div>
+
+        <div style="margin-top: 14px;">
+          <button type="submit">Submit Buyer Inquiry</button>
+        </div>
+      </form>
+      <div id="buyerStatus" class="status-msg"></div>
+    </section>
+  </main>
+
+  <footer>
+    AfriProduce Buyers · Page 3 of 3 (Buyer Inquiry) · http://127.0.0.1:5000/inquiry
+  </footer>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
